@@ -34,12 +34,12 @@ function randomuser(){
     var userName= document.getElementById("user-name");
      var userGender= document.getElementById("user-gender");
 
-    userImage.src=data.results[curId].picture.large;
-    userName.innerHTML=data.results[0].name.first + " " + data.results[curId].name.last;
-    userGender.innerHTML=data.results[curId].gender;
+    userImage.src=data.results[0].picture.large;
+    userName.innerHTML=data.results[0].name.first + " " + data.results[0].name.last;
+    userGender.innerHTML=data.results[0].gender;
 })
 .catch(function(error){
-    console.log(err);
+    console.log(error);
 }
 )
 }
