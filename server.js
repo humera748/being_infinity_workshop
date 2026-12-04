@@ -28,10 +28,18 @@ var nextId=3;
         return -1;
  
 }
+app.get("/api/users/randomuser",function(req,res){
+    if(users.length===0){
+        return res.status(404).json({message:"No users available"});
+    }
+    var randomuser=users[Math.floor(Math.random()*users.length)];
+    return res.status(200).json(randomuser);
+});
 
 app.get("/api/users",function(req,res){
     return res.status(200).json(users);
 });
+
 
 app.get("/api/users/:id",function(req,res){
     var id=parseInt(req.params.id);
@@ -39,8 +47,9 @@ app.get("/api/users/:id",function(req,res){
     if(index===-1){
         return res.status(404).json({message:"User not found"});
     }
-    return res.status(200).json(users[index]);
+    return res.status(200).json(users[randomindex]);
 });
+
 app.post("/api/users",function(req,res){
     if(!req.body.name || !req.body.gender){
         return res.status(400).json({message:"name and gender are mandatory to create a user"
